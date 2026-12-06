@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>إكسل بالعربي</title>
+  <link>https://volex960.github.io/excel-balaraby/</link>
+  <description>شروحات عربية عملية لدوال إكسل وجوجل شيتس، من الدوال الأساسية إلى الجداول المحورية ومشاريع جاهزة للتطبيق.</description>
+  <language>ar</language>
+  <item>
+    <title>دالة VLOOKUP من الصفر: أمثلة عملية وأشهر 6 أخطاء</title>
+    <link>https://volex960.github.io/excel-balaraby/vlookup-guide.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/vlookup-guide.html</guid>
+    <pubDate>2026-11-21</pubDate>
+    <description>شرح كامل لدالة VLOOKUP بالعربي مع مثال جاهز، شرح كل جزء من الصيغة، وإزاي تحل أخطاء #N/A والقيم الغلط.</description>
+  </item>
+  <item>
+    <title>XLOOKUP مقابل VLOOKUP: الفرق الحقيقي ومتى تستخدم كل واحدة</title>
+    <link>https://volex960.github.io/excel-balaraby/xlookup-vs-vlookup.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/xlookup-vs-vlookup.html</guid>
+    <pubDate>2026-11-23</pubDate>
+    <description>شرح دالة XLOOKUP بالعربي، مقارنة عملية مع VLOOKUP وINDEX/MATCH، وأمثلة للبحث العكسي وترجيع أكثر من عمود.</description>
+  </item>
+  <item>
+    <title>دالة IF و IFS: شروط مركبة من غير تعقيد</title>
+    <link>https://volex960.github.io/excel-balaraby/if-functions.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/if-functions.html</guid>
+    <pubDate>2026-11-25</pubDate>
+    <description>شرح IF المتداخلة وIFS وAND وOR بالعربي، مع أمثلة على العمولات والخصومات وتقييم الدرجات، وإزاي تختصر صيغة طويلة.</description>
+  </item>
+  <item>
+    <title>COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة</title>
+    <link>https://volex960.github.io/excel-balaraby/countif-sumif.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/countif-sumif.html</guid>
+    <pubDate>2026-11-26</pubDate>
+    <description>شرح COUNTIF وCOUNTIFS وSUMIF وSUMIFS وAVERAGEIFS بالعربي مع أمثلة على الحضور والمصاريف والفواتير.</description>
+  </item>
+  <item>
+    <title>الجداول المحورية PivotTable: من بيانات فوضوية لتقرير في 5 دقايق</title>
+    <link>https://volex960.github.io/excel-balaraby/pivot-tables.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/pivot-tables.html</guid>
+    <pubDate>2026-11-28</pubDate>
+    <description>شرح PivotTable بالعربي خطوة بخطوة، تجميع المبيعات حسب الشهر والقسم، والتنسيق والحسابات المحسوبة.</description>
+  </item>
+  <item>
+    <title>التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة</title>
+    <link>https://volex960.github.io/excel-balaraby/conditional-formatting.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/conditional-formatting.html</guid>
+    <pubDate>2026-11-29</pubDate>
+    <description>شرح التنسيق الشرطي في إكسل وجوجل شيتس: ألوان للقيم، تلوين الصفوف، شرائح البيانات، وإبراز التأخير والمخزون.</description>
+  </item>
+  <item>
+    <title>القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل</title>
+    <link>https://volex960.github.io/excel-balaraby/data-validation-dropdown.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/data-validation-dropdown.html</guid>
+    <pubDate>2026-12-01</pubDate>
+    <description>شرح Data Validation بالعربي: قوائم منسدلة، منع القيم المكررة، حدود الأرقام والتواريخ، ورسائل التنبيه المخصصة.</description>
+  </item>
+  <item>
+    <title>دوال النصوص: تنظيف الأسماء والأكواد في دقايق</title>
+    <link>https://volex960.github.io/excel-balaraby/text-functions.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/text-functions.html</guid>
+    <pubDate>2026-12-02</pubDate>
+    <description>شرح LEFT وRIGHT وMID وTRIM وSUBSTITUTE وTEXTJOIN وTEXTSPLIT بالعربي مع أمثلة تنظيف بيانات حقيقية.</description>
+  </item>
+  <item>
+    <title>دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل</title>
+    <link>https://volex960.github.io/excel-balaraby/date-functions.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/date-functions.html</guid>
+    <pubDate>2026-12-03</pubDate>
+    <description>شرح TODAY وDATEDIF وEOMONTH وWORKDAY وNETWORKDAYS بالعربي، وكيف تفلتر شهر معين وتصلح مشكلة التواريخ النصية.</description>
+  </item>
+  <item>
+    <title>INDEX و MATCH: البحث المرن اللي بيحل مكان VLOOKUP</title>
+    <link>https://volex960.github.io/excel-balaraby/index-match.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/index-match.html</guid>
+    <pubDate>2026-12-04</pubDate>
+    <description>شرح INDEX وMATCH بالعربي مع أمثلة بحث في أي اتجاه، بحث أفقي ورأسي، ومطابقة بأكتر من شرط.</description>
+  </item>
+  <item>
+    <title>الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق</title>
+    <link>https://volex960.github.io/excel-balaraby/dynamic-arrays.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/dynamic-arrays.html</guid>
+    <pubDate>2026-12-05</pubDate>
+    <description>شرح FILTER وSORT وUNIQUE وSORTBY وSEQUENCE بالعربي مع أمثلة تقارير تتحدث لوحدها، وشروط عملها.</description>
+  </item>
+  <item>
+    <title>أخطاء إكسل: معنى #N/A و#VALUE! و#REF! وإزاي تصلحها</title>
+    <link>https://volex960.github.io/excel-balaraby/excel-errors.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/excel-errors.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>دليل أخطاء إكسل بالعربي: أسباب كل خطأ، الفرق بين IFERROR وIFNA، وإزاي تلاقي مصدر الخطأ في ملف كبير.</description>
+  </item>
+  <item>
+    <title>اعمل فاتورة احترافية في إكسل: نموذج جاهز خطوة بخطوة</title>
+    <link>https://volex960.github.io/excel-balaraby/invoice-template.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/invoice-template.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>تصميم نموذج فاتورة في إكسل مع ترقيم تلقائي، حساب الإجمالي والضريبة، وتحويلها PDF، وقائمة تحقق قبل الإرسال.</description>
+  </item>
+  <item>
+    <title>متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا</title>
+    <link>https://volex960.github.io/excel-balaraby/expense-tracker.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/expense-tracker.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>خطوات بناء متتبع مصاريف في إكسل: تصنيفات، إدخال سريع، تقرير شهري، ومقارنة بالميزانية المخططة.</description>
+  </item>
+  <item>
+    <title>اختصارات إكسل اللي بتوفر ساعة كل يوم</title>
+    <link>https://volex960.github.io/excel-balaraby/keyboard-shortcuts.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/keyboard-shortcuts.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>قائمة مختصرة بأهم اختصارات إكسل بالعربي: التنقل، التحديد، التنسيق، والنسخ، مع تدريب عملي في 15 دقيقة.</description>
+  </item>
+  <item>
+    <title>جوجل شيتس أم إكسل؟ اختيار عملي حسب شغلك</title>
+    <link>https://volex960.github.io/excel-balaraby/google-sheets-vs-excel.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/google-sheets-vs-excel.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>مقارنة عملية بين جوجل شيتس وإكسل: المشاركة، الدوال، الحدود، العمل بدون إنترنت، والملفات الكبيرة.</description>
+  </item>
+  <item>
+    <title>Power Query: نضّف ودمج البيانات مرة واحدة بدل كل شهر</title>
+    <link>https://volex960.github.io/excel-balaraby/power-query-intro.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/power-query-intro.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>مقدمة عملية لـ Power Query في إكسل: استيراد بيانات، تنظيفها، دمج ملفات، وتحديث بضغطة زر.</description>
+  </item>
+  <item>
+    <title>لوحة متابعة في إكسل: من البيانات للقرار في صفحة واحدة</title>
+    <link>https://volex960.github.io/excel-balaraby/build-a-dashboard.html</link>
+    <guid>https://volex960.github.io/excel-balaraby/build-a-dashboard.html</guid>
+    <pubDate>2026-12-06</pubDate>
+    <description>خطوات بناء داشبورد بسيط في إكسل: تخطيط الصفحة، مؤشرات، رسوم، وربط الكل بفلتر واحد.</description>
+  </item>
+</channel></rss>

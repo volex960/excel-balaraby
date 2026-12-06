@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة | إكسل بالعربي</title>
+<meta name="description" content="شرح التنسيق الشرطي في إكسل وجوجل شيتس: ألوان للقيم، تلوين الصفوف، شرائح البيانات، وإبراز التأخير والمخزون.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/conditional-formatting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة | إكسل بالعربي">
+<meta property="og:description" content="شرح التنسيق الشرطي في إكسل وجوجل شيتس: ألوان للقيم، تلوين الصفوف، شرائح البيانات، وإبراز التأخير والمخزون.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/conditional-formatting.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة", "description": "شرح التنسيق الشرطي في إكسل وجوجل شيتس: ألوان للقيم، تلوين الصفوف، شرائح البيانات، وإبراز التأخير والمخزون.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/conditional-formatting.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>التنسيق</span><span>2026-11-29</span><span>3 دقائق قراءة</span></p>
+<h1>التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة</h1>
+<p>التنسيق الشرطي بيغيّر شكل الخلية حسب قيمتها. الفايدة مش جمالية: بيخلي العين تلقط المشكلة من غير ما تقرأ 200 صف. في شيت متابعة، لون أحمر على الفاتورة المتأخرة بيوفر وقت أكتر من أي تقرير.</p>
+<h2>الطريقة الأساسية</h2>
+<ol>
+<li>علّم على المدى اللي عايز تنسّقه (مثلًا عمود المبالغ <code>E2:E500</code>).</li>
+<li>تبويب <strong>Home</strong> → <strong>Conditional Formatting</strong> → <strong>New Rule</strong>.</li>
+<li>اختار نوع القاعدة:
+   - <strong>Highlight Cells Rules</strong>: أكبر من، أقل من، بين، نص فيه كلمة، تاريخ.
+   - <strong>Top/Bottom Rules</strong>: أعلى 10، أقل 10%، فوق المتوسط.
+   - <strong>Data Bars</strong>: شريط ملوّن جوه الخلية بيتناسب مع القيمة.
+   - <strong>Color Scales</strong>: تدرّج من أحمر لأخضر.
+   - <strong>Icon Sets</strong>: سهام أو علامات.
+   - <strong>Use a formula</strong>: القاعدة الأقوى والأكثر مرونة.</li>
+</ol>
+<h2>الوصفة 1: تلوين الفاتورة المتأخرة</h2>
+<p>عندك عمود "تاريخ الاستحقاق" وعايز الصف كله يتلوّن أحمر لو فاتت 7 أيام ومش مدفوعة.</p>
+<ol>
+<li>علّم على الصفوف كلها <code>A2:F500</code>.</li>
+<li>New Rule → <strong>Use a formula</strong>.</li>
+<li>اكتب:</li>
+</ol>
+<pre><code>=AND($D2&lt;TODAY()-7, $E2&lt;&gt;&quot;مدفوعة&quot;)
+</code></pre>
+<ol start="4">
+<li>اختار لون تعبئة فاتح.</li>
+</ol>
+<p>شرح المعادلة: <code>$D2</code> مقفول على العمود علشان التنسيق يمشي على طول الصف، و<code>2</code> مفتوح على الصف علشان كل صف يتقيّم لوحده. <code>TODAY()</code> بتتحدث كل ما تفتح الملف.</p>
+<h2>الوصفة 2: إبراز المخزون اللي خلص</h2>
+<p>على عمود الكمية <code>C2:C200</code>:</p>
+<pre><code>=$C2&lt;=10
+</code></pre>
+<p>لون أحمر، ونسخة تانية <code>=$C2&lt;=30</code> بلون أصفر. الترتيب مهم: القواعد اللي فوق بتتنفذ الأول. من <strong>Manage Rules</strong> تقدر تحدد "Stop If True".</p>
+<h2>الوصفة 3: صف كامل بلون حسب الحالة</h2>
+<p>عمود "الحالة" فيه: مكتمل / جاري / متأخر. عايز كل صف ياخد لون:</p>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>المعادلة</th>
+<th>اللون</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>متأخر</td>
+<td><code>=$F2="متأخر"</code></td>
+<td>أحمر فاتح</td>
+</tr>
+<tr>
+<td>جاري</td>
+<td><code>=$F2="جاري"</code></td>
+<td>أصفر فاتح</td>
+</tr>
+<tr>
+<td>مكتمل</td>
+<td><code>=$F2="مكتمل"</code></td>
+<td>أخضر فاتح</td>
+</tr>
+</tbody>
+</table>
+<h2>الوصفة 4: تمييز التكرار</h2>
+<p>علّم على عمود أكواد الموظفين → <strong>Highlight Cells Rules</strong> → <strong>Duplicate Values</strong>. مفيدة في كشف الإدخال المكرر قبل ما يعمل مشكلة في المطابقة.</p>
+<h2>الوصفة 5: شريط بيانات للقيم</h2>
+<p>على عمود المبيعات: <strong>Data Bars</strong>. أسرع طريقة تشوف بيها الفروق بين الصفوف من غير رسم بياني. لو عايز تحكم أدق في الحد الأدنى والأقصى، اختار <strong>More Rules</strong> وحدّد القيم يدويًا (مثلًا من 0 لأعلى رقم) علشان الأشرطة تبقى قابلة للمقارنة بين الشهور.</p>
+<h2>إدارة القواعد</h2>
+<p>من <strong>Conditional Formatting → Manage Rules</strong>، وتأكد إن "Show formatting rules for" مضبوط على "This Worksheet" علشان تشوف كل القواعد. من هناك تقدر:
+- تعدّل قاعدة موجودة بدل ما تمسحها وتعيدها.
+- تحدد <strong>Stop If True</strong> لأول قاعدة تتحقق.
+- تشوف المدى اللي القاعدة شغالة عليه، وتلقط القواعد اليتيمة اللي بقيت على مدى قديم.</p>
+<h2>التنسيق الشرطي في جوجل شيتس</h2>
+<p>نفس الفكرة، واختلافات مهمة:
+- القائمة من <strong>Format → Conditional formatting</strong>.
+- <strong>Custom formula is</strong> بتقبل صيغة عادية بدون علامة = في الأول.
+- مفيش "Stop If True"، والقواعد بتتطبق بترتيب الأولوية من فوق لتحت.
+- مفيش Icon Sets، لكن فيه Color Scale وData Bars.
+- لو بتنسخ من إكسل لشيتس، أحيانًا القواعد بتتحول بشكل مختلف. راجعها بعد النسخ.</p>
+<h2>أخطاء شائعة</h2>
+<p><strong>1. علامات الدولار الغلط.</strong> أشهر سبب لعدم اشتغال القاعدة: <code>=A2&gt;100</code> على عمود كامل بيعمل تدريج غلط للصفوف. لو عايز تنسيق صف كامل، اقفل العمود: <code>=$A2&gt;100</code>.</p>
+<p><strong>2. القيم مخزنة كنص.</strong> <code>"1000"</code> نص مش رقم، فالقاعدة <code>&gt;1000</code> مش هتشتغل. تأكد من نوع البيانات.</p>
+<p><strong>3. قواعد كتير متداخلة.</strong> لو 6 قواعد بتتنافس على نفس المدى، النتيجة بتبقى عشوائية. رتّبهم وحدد Stop If True.</p>
+<p><strong>4. التنسيق الشرطي مش بيشتغل على أرقام من معادلة بتطلع نص فاضي.</strong> لو المعادلة بترجّع <code>""</code>، القاعدة بتتعامل معاها كنص. استخدم <code>=AND($A2&lt;&gt;"", $A2&gt;100)</code>.</p>
+<p><strong>5. الطباعة بالأبيض والأسود.</strong> لو التقرير بيتطبع، الأحمر والأخضر ممكن يطلعوا نفس الرمادي. في الحالة دي استخدم أيقونات أو رموز نصية في عمود مساعد.</p>
+<h2>نصيحة أخيرة</h2>
+<p>استخدم لونين أو تلاتة بالكتير. لو الشيت كله ألوان، مفيش حاجة بتلفت النظر، وده بيضيّع الغرض كله.</p>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="data-validation-dropdown.html">القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل</a></li><li><a href="text-functions.html">دوال النصوص: تنظيف الأسماء والأكواد في دقايق</a></li><li><a href="date-functions.html">دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

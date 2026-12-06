@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق | إكسل بالعربي</title>
+<meta name="description" content="شرح FILTER وSORT وUNIQUE وSORTBY وSEQUENCE بالعربي مع أمثلة تقارير تتحدث لوحدها، وشروط عملها.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/dynamic-arrays.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق | إكسل بالعربي">
+<meta property="og:description" content="شرح FILTER وSORT وUNIQUE وSORTBY وSEQUENCE بالعربي مع أمثلة تقارير تتحدث لوحدها، وشروط عملها.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/dynamic-arrays.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق", "description": "شرح FILTER وSORT وUNIQUE وSORTBY وSEQUENCE بالعربي مع أمثلة تقارير تتحدث لوحدها، وشروط عملها.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/dynamic-arrays.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>الدوال</span><span>2026-12-05</span><span>3 دقائق قراءة</span></p>
+<h1>الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق</h1>
+<p>قبل 2020، لو عايز تستخرج قائمة فريدة كنت تعمل Advanced Filter أو تكتب صيغة مصفوفة معقدة. الدوال الديناميكية اختصرت ده لصيغة في خلية واحدة، والنتيجة بتنسكب لوحدها على عدد الصفوف المطلوب.</p>
+<h2>شرط التشغيل</h2>
+<p>الدوال دي متاحة في Microsoft 365 وإكسل 2021 وما بعده، وفي جوجل شيتس (بأسماء مختلفة). لو النسخة عندك 2016 أو 2019، هتشوف <code>#NAME?</code>.</p>
+<h2>UNIQUE: القيم الفريدة</h2>
+<pre><code>=UNIQUE(B2:B500)
+</code></pre>
+<p>بترجّع قائمة بدون تكرار، وبتتحدث لوحده لما البيانات تتغير. لو عايز القيم اللي ظهرت مرة واحدة فقط (مش أي قيمة فريدة):</p>
+<pre><code>=UNIQUE(B2:B500, , TRUE)
+</code></pre>
+<p>البارامتر التالت <code>exactly_once</code>.</p>
+<h2>SORT: ترتيب ديناميكي</h2>
+<pre><code>=SORT(A2:C500, 3, -1)
+</code></pre>
+<p>بترتّب المدى حسب العمود التالت تنازليًا (-1) أو تصاعديًا (1). النتيجة كتقرير جاهز بيتحدث مع أي تعديل.</p>
+<p>ترتيب بأكتر من مستوى:</p>
+<pre><code>=SORT(range, {2,3}, {1,-1})
+</code></pre>
+<p>الأقواس المعقوفة دي "مصفوفة ثابتة": رتّب بالعمود التاني تصاعدي وبعدين التالت تنازلي.</p>
+<h2>SORTBY: ترتيب حسب مدى تاني</h2>
+<pre><code>=SORTBY(A2:B500, C2:C500, -1)
+</code></pre>
+<p>أو ترتيب بأكتر من مفتاح:</p>
+<pre><code>=SORTBY(A2:B500, C2:C500, -1, D2:D500, 1)
+</code></pre>
+<p>SORTBY مفيدة لما عمود الترتيب مش جوه المدى اللي هيتعرض.</p>
+<h2>FILTER: أهم دالة في المجموعة</h2>
+<pre><code>=FILTER(A2:E500, D2:D500=&quot;المبيعات&quot;)
+</code></pre>
+<p>بترجّع الصفوف اللي فيها قسم المبيعات فقط. لو مفيش نتائج، بتطلع <code>#CALC!</code>. الحل:</p>
+<pre><code>=FILTER(A2:E500, D2:D500=&quot;المبيعات&quot;, &quot;مفيش بيانات للقسم ده&quot;)
+</code></pre>
+<p>البارامتر التالت هو القيمة البديلة.</p>
+<p>أكتر من شرط (AND):</p>
+<pre><code>=FILTER(A2:E500, (D2:D500=&quot;المبيعات&quot;)*(E2:E500&gt;5000))
+</code></pre>
+<p>أو شرط (OR):</p>
+<pre><code>=FILTER(A2:E500, (D2:D500=&quot;المبيعات&quot;)+(D2:D500=&quot;التسويق&quot;))
+</code></pre>
+<p>علامة <code>*</code> للـ AND و<code>+</code> للـ OR، وكل شرط بين قوسين.</p>
+<p>فلتر بتاريخ:</p>
+<pre><code>=FILTER(A2:E500, (F2:F500&gt;=DATE(2026,11,1))*(F2:F500&lt;DATE(2026,12,1)))
+</code></pre>
+<h2>SEQUENCE: توليد أرقام</h2>
+<pre><code>=SEQUENCE(10)              1 لـ 10
+=SEQUENCE(12,1,DATE(2026,1,1),0)   صعب مع التواريخ، استخدم EOMONTH بدلًا منها
+=SEQUENCE(5,3)              5 صفوف × 3 أعمدة
+</code></pre>
+<h2>تركيبة عملية: تقرير مبيعات حي</h2>
+<ol>
+<li><strong>قائمة الأقسام الفريدة</strong>:</li>
+</ol>
+<pre><code>=UNIQUE(البيانات[القسم])
+</code></pre>
+<ol start="2">
+<li><strong>جنبها إجمالي كل قسم</strong>:</li>
+</ol>
+<pre><code>=SUMIFS(البيانات[الإجمالي], البيانات[القسم], A2#)
+</code></pre>
+<p>العلامة <code>#</code> دي "مرجع السكب" (Spill reference) بتشير للمدى اللي نتج عن UNIQUE كله. ده اللي يخلي المعادلة الواحدة تملأ عمود كامل.
+3. <strong>ترتيب النتيجة تنازليًا</strong>: لف الجدول كله في SORT، أو استخدم <code>=SORT(UNIQUE(...))</code>.</p>
+<h2>ملاحظة مهمة عن <code>#SPILL!</code></h2>
+<p>لو ظهرت <code>#SPILL!</code>، معناها إن الخلية اللي تحت فيها بيانات، أو إن النتيجة هتخرج عن حدود الشيت. الحل: فضّي الخلايا اللي تحت، أو انقل الصيغة لمكان فيه مساحة. لازم تعرف عدد الصفوف اللي هتنتج: لو 500 صف، سيب 500 صف فاضي.</p>
+<h2>FILTER في جوجل شيتس</h2>
+<p>شيتس فيها <code>FILTER</code> و<code>SORT</code> و<code>UNIQUE</code> و<code>SORTN</code>، لكن الطريقة مختلفة:</p>
+<pre><code>=FILTER(A2:E500, D2:D500=&quot;المبيعات&quot;)
+</code></pre>
+<p>نفس الشكل تقريبًا. الفرق إن شيتس بترجّع <code>#N/A</code> لو مفيش نتائج بدل <code>#CALC!</code>، وبتتعامل مع الصفوف الفاضية بشكل مختلف. كمان شيتس فيها <code>QUERY</code> اللي بتعمل فلترة وتجميع بلغة شبيهة بـ SQL:</p>
+<pre><code>=QUERY(A1:E500, &quot;select D, sum(E) where E &gt; 5000 group by D&quot;, 1)
+</code></pre>
+<h2>متى تتجنبها</h2>
+<ul>
+<li><strong>الملفات الكبيرة جدًا</strong>: FILTER على 200 ألف صف مع أعمدة كتير بتقل الملف. الجدول المحوري أنسب.</li>
+<li><strong>الملفات المشتركة مع مستخدمين بنسخ قديمة</strong>: هتشوف أخطاء.</li>
+<li><strong>لما محتاج نتيجة ثابتة للطباعة</strong>: السكب بيتغير مع البيانات. انسخ والصق كقيم لو التقرير لازم يفضل ثابت.</li>
+</ul>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li><strong>نسيان إن النتيجة مدى</strong>: حد يحاول يكتب جوه خلية من نتائج السكب → رسالة خطأ. عدّل المصدر أو حوّل النتيجة لقيم.</li>
+<li><strong>الشروط بأحجام مختلفة</strong>: كل مدى شرط لازم نفس عدد صفوف المدى الأصلي.</li>
+<li><strong>مقارنة نص برقم</strong>: <code>D2:D500=5000</code> مش هتلاقي "5000" نص. تأكد من النوع.</li>
+<li><strong>استخدام <code>$</code> زيادة</strong>: في الدوال الديناميكية التثبيت مش ضروري زي VLOOKUP، لكنه مش بيضر.</li>
+</ul>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="excel-errors.html">أخطاء إكسل: معنى #N/A و#VALUE! و#REF! وإزاي تصلحها</a></li><li><a href="invoice-template.html">اعمل فاتورة احترافية في إكسل: نموذج جاهز خطوة بخطوة</a></li><li><a href="expense-tracker.html">متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

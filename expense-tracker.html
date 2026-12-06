@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا | إكسل بالعربي</title>
+<meta name="description" content="خطوات بناء متتبع مصاريف في إكسل: تصنيفات، إدخال سريع، تقرير شهري، ومقارنة بالميزانية المخططة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/expense-tracker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا | إكسل بالعربي">
+<meta property="og:description" content="خطوات بناء متتبع مصاريف في إكسل: تصنيفات، إدخال سريع، تقرير شهري، ومقارنة بالميزانية المخططة.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/expense-tracker.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا", "description": "خطوات بناء متتبع مصاريف في إكسل: تصنيفات، إدخال سريع، تقرير شهري، ومقارنة بالميزانية المخططة.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/expense-tracker.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>مشاريع</span><span>2026-12-06</span><span>3 دقائق قراءة</span></p>
+<h1>متابعة مصاريفك الشهرية في إكسل: نموذج بسيط تشتغل عليه فعلًا</h1>
+<p>أغلب نماذج المصاريف بتفشل لسبب واحد: مرهقة في الإدخال. لو تسجيل مصروف بياخد 30 ثانية، مش هتعمله. النموذج هنا مبني على الإدخال السريع، والتقارير بتتولد لوحدها.</p>
+<h2>الشيتات</h2>
+<p>اعمل 3 شيتات:
+1. <strong>الحركات</strong>: كل مصروف أو دخل في صف.
+2. <strong>التصنيفات</strong>: قائمة التصنيفات والميزانية الشهرية لكل تصنيف.
+3. <strong>التقرير</strong>: أرقام جاهزة للقراءة.</p>
+<h2>1. شيت الحركات</h2>
+<table>
+<thead>
+<tr>
+<th>التاريخ</th>
+<th>النوع</th>
+<th>التصنيف</th>
+<th>البيان</th>
+<th>المبلغ</th>
+<th>طريقة الدفع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-01</td>
+<td>مصروف</td>
+<td>مواصلات</td>
+<td>مشاوير</td>
+<td>120</td>
+<td>كاش</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>دخل</td>
+<td>راتب</td>
+<td>راتب نوفمبر</td>
+<td>12000</td>
+<td>تحويل</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>النوع</strong>: قائمة منسدلة (مصروف / دخل).</li>
+<li><strong>التصنيف</strong>: قائمة منسدلة من شيت التصنيفات.</li>
+<li><strong>المبلغ</strong>: دايمًا رقم موجب، والنوع هو اللي بيحدد إشارته في الحسابات.</li>
+<li><strong>طريقة الدفع</strong>: كاش / كارت / محفظة — مفيدة علشان تعرف فلوسك بتروح فين.</li>
+</ul>
+<p>علّم على الجدول وحوّله لجدول (Ctrl+T) علشان الصفوف الجديدة تاخد التنسيق والقوائم.</p>
+<h2>2. شيت التصنيفات</h2>
+<table>
+<thead>
+<tr>
+<th>التصنيف</th>
+<th>الميزانية الشهرية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إيجار</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>أكل</td>
+<td>3500</td>
+</tr>
+<tr>
+<td>مواصلات</td>
+<td>800</td>
+</tr>
+<tr>
+<td>كهرباء ومياه</td>
+<td>600</td>
+</tr>
+<tr>
+<td>صحة</td>
+<td>500</td>
+</tr>
+<tr>
+<td>ترفيه</td>
+<td>400</td>
+</tr>
+<tr>
+<td>أخرى</td>
+<td>500</td>
+</tr>
+</tbody>
+</table>
+<p>المجموع: <code>=SUM(B2:B8)</code> ولازم يساوي الدخل المتوقع أو أقل منه.</p>
+<h2>3. التقرير</h2>
+<p><strong>إجمالي المصاريف في الشهر:</strong></p>
+<pre><code>=SUMIFS(الحركات[المبلغ], الحركات[النوع], &quot;مصروف&quot;, الحركات[التاريخ], &quot;&gt;=&quot;&amp;DATE(2026,12,1), الحركات[التاريخ], &quot;&lt;&quot;&amp;DATE(2027,1,1))
+</code></pre>
+<p><strong>إجمالي الدخل:</strong></p>
+<pre><code>=SUMIFS(الحركات[المبلغ], الحركات[النوع], &quot;دخل&quot;, ...نفس شروط التاريخ)
+</code></pre>
+<p><strong>الصافي:</strong> <code>=الدخل-المصاريف</code></p>
+<p><strong>جدول التصنيفات:</strong>
+في عمود A انسخ أسماء التصنيفات، وفي B:</p>
+<pre><code>=SUMIFS(الحركات[المبلغ], الحركات[التصنيف], A2, الحركات[النوع], &quot;مصروف&quot;, الحركات[التاريخ], &quot;&gt;=&quot;&amp;DATE(2026,12,1), الحركات[التاريخ], &quot;&lt;&quot;&amp;DATE(2027,1,1))
+</code></pre>
+<p>في C: الميزانية من شيت التصنيفات:</p>
+<pre><code>=IFERROR(VLOOKUP(A2, التصنيفات!A:B, 2, FALSE), 0)
+</code></pre>
+<p>في D: الفرق <code>=C2-B2</code> — موجب يعني لسه في المساحة، سالب يعني تجاوزت.
+في E: النسبة <code>=IFERROR(B2/C2, "")</code> بنسق نسبة مئوية.</p>
+<h2>تنسيق شرطي يخلي التقرير يصرخ</h2>
+<p>على عمود الفرق:
+- سالب → أحمر.
+- أقل من 10% من الميزانية → أصفر.
+- على عمود النسبة: Data Bars.</p>
+<h2>دخول أسرع بـ 3 حيل</h2>
+<ol>
+<li><strong>قائمة منسدلة للتصنيفات</strong> بدل الكتابة. أسرع وأدق، وبيمنع الأخطاء الإملائية اللي بتخرّب التجميع.</li>
+<li><strong>إدخال مصاريف الأسبوع مرة واحدة</strong>: خد مصروفاتك من رسائل البنك أو المحفظة وسجّلها في جلسة واحدة.</li>
+<li><strong>صفوف جاهزة للصيغ</strong>: لو هتستخدم معادلات لكل صف (زي إشارة النوع)، حطها في كل الصفوف من الأول.</li>
+</ol>
+<h2>التقرير البصري</h2>
+<p>رسم بياني دائري لتوزيع التصنيفات: علّم على جدول التصنيفات → Insert → Pie Chart. ورسم أعمدة للمقارنة بين الميزانية والمصروف الفعلي: عمودين جنب بعض لكل تصنيف. ده اللي بيفضح التصنيف اللي بياكل الميزانية.</p>
+<h2>مراجعة نهاية الشهر في 5 دقايق</h2>
+<ol>
+<li>راجع إجمالي المصاريف وصافي الشهر.</li>
+<li>شوف أعلى 3 تصنيفات: هل الفرق بين المخطط والفعلي كبير؟</li>
+<li>عدّل ميزانية الشهر القادم بناءً على الواقع، مش على الأمنيات.</li>
+<li>لو فيه مصروف غريب، اكتب سبب في عمود البيان — هتنساه بعد شهرين.</li>
+</ol>
+<h2>قوالب جاهزة ومجانية؟</h2>
+<p>كثير من القوالب الموجودة على الإنترنت مليانة معادلات مش مفهومة وأعمدة زيادة. النموذج اللي بنيته في 30 دقيقة هيكون أقل، لكنك فاهم كل خلية فيه، وتقدر تعدّله. ده اللي بيفرق على المدى الطويل.</p>
+<h2>نسخة جوجل شيتس على الموبايل</h2>
+<p>لو هتسجل مصاريفك من الموبايل، جوجل شيتس أنسب:
+- الإدخال من تطبيق الموبايل أسهل.
+- القوائم المنسدلة بتشتغل.
+- <code>SUMIFS</code> شغالة بنفس الشكل، والمراجع بنفس المنطق.
+- ميزة إضافية: لو فيه أكتر من شخص بيصرف من نفس الميزانية، الشيت المشترك بيحدّث فورًا.</p>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="keyboard-shortcuts.html">اختصارات إكسل اللي بتوفر ساعة كل يوم</a></li><li><a href="google-sheets-vs-excel.html">جوجل شيتس أم إكسل؟ اختيار عملي حسب شغلك</a></li><li><a href="power-query-intro.html">Power Query: نضّف ودمج البيانات مرة واحدة بدل كل شهر</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

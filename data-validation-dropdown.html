@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل | إكسل بالعربي</title>
+<meta name="description" content="شرح Data Validation بالعربي: قوائم منسدلة، منع القيم المكررة، حدود الأرقام والتواريخ، ورسائل التنبيه المخصصة.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/data-validation-dropdown.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل | إكسل بالعربي">
+<meta property="og:description" content="شرح Data Validation بالعربي: قوائم منسدلة، منع القيم المكررة، حدود الأرقام والتواريخ، ورسائل التنبيه المخصصة.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/data-validation-dropdown.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل", "description": "شرح Data Validation بالعربي: قوائم منسدلة، منع القيم المكررة، حدود الأرقام والتواريخ، ورسائل التنبيه المخصصة.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/data-validation-dropdown.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>التنسيق</span><span>2026-12-01</span><span>3 دقائق قراءة</span></p>
+<h1>القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل</h1>
+<p>أغلب أخطاء التقارير سببها إدخال بيانات، مش معادلات. التحقق من البيانات (Data Validation) بيمنع الإدخال الغلط من الأول: قائمة تختار منها بدل ما تكتب، رقم في حدود معينة، تاريخ مش في المستقبل.</p>
+<h2>قائمة منسدلة بسيطة</h2>
+<ol>
+<li>علّم على الخلايا اللي هتحتوي الاختيار (مثلًا <code>C2:C200</code>).</li>
+<li>تبويب <strong>Data</strong> → <strong>Data Validation</strong>.</li>
+<li>في <strong>Allow</strong> اختار <strong>List</strong>.</li>
+<li>في <strong>Source</strong> اكتب القيم مفصولة بفاصلة: <code>مكتمل,جاري,متأخر</code>
+   - أو أفضل: اكتب القيم في عمود في شيت تاني (مثلًا <code>Lookups!$A$2:$A$10</code>) وحدد المدى.</li>
+</ol>
+<p>الطريقة التانية أفضل بكتير لأنك تضيف أو تعدّل الاختيارات من غير ما تفتح نافذة الإعدادات.</p>
+<h2>اختيار من قائمة متعددة المستويات</h2>
+<p>عايز تختار المحافظة بعدين المدينة. الأسهل:
+1. جدول فيه عمود لكل محافظة، وفيه مدنها.
+2. المحافظة في خلية (مثلًا <code>D2</code>).
+3. المدينة: List مع المصدر:</p>
+<pre><code>=INDIRECT(D2)
+</code></pre>
+<p>بس خد بالك: <code>INDIRECT</code> بتتعامل مع اسم المحافظة كاسم مدى، فأسماء المحافظات لازم تكون أسماء صحيحة بدون مسافات مش مسموحة — استخدم <code>_</code> بدل المسافة، أو الأفضل استخدم الدالة الحديثة:</p>
+<pre><code>=XLOOKUP(D2, محافظات, مدن)
+</code></pre>
+<p>اللي بتشتغل مع نطاقات بلا أسماء. في النسخ الحديثة، ممكن كمان تعتمد على دالة <code>FILTER</code> لإرجاع المدن المطابقة.</p>
+<h2>حدود الأرقام</h2>
+<p>عمود "الكمية" لازم يكون من 1 لـ 100:
+- Allow: <strong>Whole number</strong>، Data: <strong>between</strong>، Minimum: 1، Maximum: 100.</p>
+<p>عمود "نسبة الخصم" من 0% لـ 25%:
+- Allow: <strong>Decimal</strong>، بين 0 و0.25.</p>
+<h2>التحقق من التواريخ</h2>
+<p>تاريخ التسليم مش قبل النهاردة:
+- Allow: <strong>Date</strong>، Data: <strong>greater than or equal to</strong>، Start date: <code>=TODAY()</code></p>
+<h2>منع القيم المكررة</h2>
+<p>علّم على عمود الأكواد <code>A2:A500</code>:
+- Allow: <strong>Custom</strong>، Formula:</p>
+<pre><code>=COUNTIF($A$2:$A$500, A2)=1
+</code></pre>
+<p>أي كود يتكرر هيترفض.</p>
+<h2>التحقق من طول النص</h2>
+<p>رقم قومي 14 رقم، أو كود 6 خانات:
+- Allow: <strong>Text length</strong>، Data: <strong>equal to</strong>، Length: 14.</p>
+<h2>رسائل التنبيه</h2>
+<p>في نفس النافذة، تبويب <strong>Error Alert</strong>:
+- <strong>Style: Stop</strong>: يمنع الإدخال تمامًا.
+- <strong>Warning</strong>: يعرض تحذير ويسمح بالاستمرار لو المستخدم ضغط Yes.
+- <strong>Information</strong>: مجرد معلومة.</p>
+<p>واكتب رسالة بالعربي مفهومة: "اكتب كود من 6 أرقام بس، مثال: 104200". الرسالة العامة "القيمة غير صالحة" مش بتساعد حد.</p>
+<p>كمان تبويب <strong>Input Message</strong> بيظهر تلميح عند اختيار الخلية، مفيد جدًا لشيت بيستخدمه ناس تانية.</p>
+<h2>لون الخلية حسب التحقق</h2>
+<p>مش ممكن تنسّق الخلية بسبب فشل التحقق، لكن ممكن تعمل تنسيق شرطي على نفس المدى بإبراز القيم غير المطابقة (لو البيانات قديمة ودخلت قبل تفعيل التحقق).</p>
+<h2>حماية الشيت</h2>
+<p>التحقق من البيانات لوحده مش كافي: أي حد يقدر ينسخ خلية من ملف تاني ويلصقها فوق الخلايا المحمية. علشان تحمي القواعد:
+1. علّم على الخلايا اللي مسموح بالإدخال فيها.
+2. <code>Ctrl+1</code> → تبويب <strong>Protection</strong> → شيل علامة <strong>Locked</strong>.
+3. <strong>Review → Protect Sheet</strong> بكلمة سر.
+كده المستخدم يكتب في الخلايا المسموحة بس، والتحقق هيفضل شغال.</p>
+<h2>القوائم المنسدلة في جوجل شيتس</h2>
+<ul>
+<li><strong>Data → Data validation → Add rule</strong>.</li>
+<li><strong>Dropdown</strong> فيه خيارات: Dropdown، Dropdown (from a range)، Number، Text، Date، Custom formula.</li>
+<li>ميزة مش موجودة في إكسل: <strong>Dropdown (from a range)</strong> بيقرأ المدى ويعرض القيم كقائمة، ولو أضفت قيمة للمدى بتظهر في القائمة تلقائيًا.</li>
+<li>"Reject the input" معناها Stop في إكسل.</li>
+</ul>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li><strong>المدى مش متزامن مع الصفوف الجديدة</strong>: لو أضفت صفوف تحت المدى، مفيش قائمة. الحل: حوّل البيانات لجدول، أو علّم على مدى أكبر.</li>
+<li><strong>فاصلة بدل فاصلة منقوطة</strong>: لو إعدادات الجهاز بتستخدم <code>;</code> كفاصل قوائم، اكتب <code>;</code> بدل <code>,</code> في Source، وإلا الإكسل يعتبرها قيمة واحدة.</li>
+<li><strong>قيم فيها فواصل</strong>: لو الاختيار نفسه فيه فاصلة، اكتبه في مدى مش في السطر.</li>
+<li><strong>نسخ ولصق</strong>: اللصق العادي بيتخطى التحقق في بعض الحالات؛ استخدم Paste Special → Values لو محتاج ضمان.</li>
+</ul>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="text-functions.html">دوال النصوص: تنظيف الأسماء والأكواد في دقايق</a></li><li><a href="date-functions.html">دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل</a></li><li><a href="index-match.html">INDEX و MATCH: البحث المرن اللي بيحل مكان VLOOKUP</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دالة VLOOKUP من الصفر: أمثلة عملية وأشهر 6 أخطاء | إكسل بالعربي</title>
+<meta name="description" content="شرح كامل لدالة VLOOKUP بالعربي مع مثال جاهز، شرح كل جزء من الصيغة، وإزاي تحل أخطاء #N/A والقيم الغلط.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/vlookup-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="دالة VLOOKUP من الصفر: أمثلة عملية وأشهر 6 أخطاء | إكسل بالعربي">
+<meta property="og:description" content="شرح كامل لدالة VLOOKUP بالعربي مع مثال جاهز، شرح كل جزء من الصيغة، وإزاي تحل أخطاء #N/A والقيم الغلط.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/vlookup-guide.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "دالة VLOOKUP من الصفر: أمثلة عملية وأشهر 6 أخطاء", "description": "شرح كامل لدالة VLOOKUP بالعربي مع مثال جاهز، شرح كل جزء من الصيغة، وإزاي تحل أخطاء #N/A والقيم الغلط.", "datePublished": "2026-11-21", "dateModified": "2026-11-21", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/vlookup-guide.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>الدوال</span><span>2026-11-21</span><span>3 دقائق قراءة</span></p>
+<h1>دالة VLOOKUP من الصفر: أمثلة عملية وأشهر 6 أخطاء</h1>
+<p>لو عندك قائمة موظفين في شيت، وقائمة أرقام في شيت تاني، ومحتاج تجيب اسم كل موظف جنب رقمه، فأنت محتاج VLOOKUP. هي أشهر دالة في إكسل، وبرغم شهرتها نسبة كبيرة من الناس بتستخدمها غلط وتفضل تصلّح فيها كل شهر.</p>
+<h2>المثال اللي هنشتغل عليه</h2>
+<p>عندنا جدول اسمه <code>الموظفين</code> في المدى <code>A2:D50</code>:</p>
+<table>
+<thead>
+<tr>
+<th>كود الموظف</th>
+<th>الاسم</th>
+<th>القسم</th>
+<th>الراتب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1042</td>
+<td>سارة أحمد</td>
+<td>المبيعات</td>
+<td>9000</td>
+</tr>
+<tr>
+<td>1043</td>
+<td>محمود علي</td>
+<td>المخازن</td>
+<td>7500</td>
+</tr>
+<tr>
+<td>1044</td>
+<td>هدى سمير</td>
+<td>الحسابات</td>
+<td>11000</td>
+</tr>
+</tbody>
+</table>
+<p>وفي شيت تاني عندنا كشف حضور فيه كود الموظف بس، وعايزين اسمه وقسمه.</p>
+<h2>الصيغة</h2>
+<pre><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
+</code></pre>
+<ul>
+<li><strong>lookup_value</strong>: القيمة اللي بتدوّر عليها، مثلًا الكود <code>1042</code>.</li>
+<li><strong>table_array</strong>: الجدول اللي بتدوّر فيه، وهنا لازم عمود البحث يكون أول عمود في المدى.</li>
+<li><strong>col_index_num</strong>: رقم العمود اللي عايز ترجّع منه القيمة، بتحسبه من أول المدى: الاسم عمود 2، القسم عمود 3.</li>
+<li><strong>range_lookup</strong>: اكتب <code>FALSE</code> أو <code>0</code> للبحث الدقيق. دايمًا اكتبها.</li>
+</ul>
+<p>الشكل العملي:</p>
+<pre><code>=VLOOKUP(A2, الموظفين!$A$2:$D$50, 2, FALSE)
+</code></pre>
+<h2>ليه علامات الدولار مهمة</h2>
+<p><code>$A$2:$D$50</code> تثبيت للمدى. لو نسخت الصيغة لأسفل أو لجانب، الإكسل هيحافظ على نفس الجدول. لو استخدمت <code>A2:D50</code> بدون دولار، المدى هيتحرك مع النسخ وتطلع نتائج غلط من غير أي رسالة خطأ، وده أخطر نوع من الأخطاء لأنه صامت.</p>
+<h2>أشهر 6 أخطاء</h2>
+<p><strong>1. #N/A مش معناه إن الدالة باظت.</strong> معناه القيمة غير موجودة. أشهر سبب: مسافة زيادة في الخلية، أو الكود مخزّن كنص في جدول وكرقم في الجدول التاني. الحل: <code>=VLOOKUP(TRIM(A2), ...)</code> أو توحيد نوع البيانات بـ <code>VALUE()</code>.</p>
+<p><strong>2. عمود البحث مش أول عمود.</strong> VLOOKUP بيبحث في العمود الأول من المدى فقط. لو الكود في العمود C والاسم في A، الحل الأسهل إنك تبني المدى من C لـ D، أو تنتقل لـ INDEX و MATCH.</p>
+<p><strong>3. نسيت FALSE.</strong> من غيرها الإكسل بيعمل بحث تقريبي ويرجّع أقرب قيمة أصغر، فتحصل على نتائج "معقولة" لكن غلط. دي أكتر غلطة بتضيّع وقت في المراجعة.</p>
+<p><strong>4. المدى مش شامل الصفوف الجديدة.</strong> لو أضفت موظف في آخر الجدول والمدى منتهي عند صف قديم، الدالة مش هتلاقيه. الحل: حوّل الجدول لـ Table (Ctrl+T) واستخدم <code>=VLOOKUP(A2, جدول1, 2, FALSE)</code>.</p>
+<p><strong>5. رقم العمود غلط بعد إضافة عمود.</strong> لو حد أضاف عمود في نص الجدول، <code>2</code> ممكن تبقى بتشاور على عمود تاني. الحل: <code>MATCH</code> لتحديد رقم العمود بالاسم: <code>=VLOOKUP(A2, جدول1, MATCH("الاسم", رؤوس, 0), FALSE)</code>.</p>
+<p><strong>6. البحث في جدول كبير جدًا.</strong> لو بتلف على 200 ألف صف، الصيغة بتتقل. الحل: <code>XLOOKUP</code> أسرع، أو تحويل البيانات لجدول محوري لو الغرض تجميعي.</p>
+<h2>نسخة آمنة من الأخطاء</h2>
+<p>لو عايز الخلية تفضل فاضية بدل ما تعرض #N/A:</p>
+<pre><code>=IFERROR(VLOOKUP(A2, الموظفين!$A$2:$D$50, 2, FALSE), &quot;&quot;)
+</code></pre>
+<p>بس خد بالك: IFERROR بيخفي كل أنواع الأخطاء، ومنها خطأ كتابتك للصيغة. في شغل مهم، استخدم <code>IFNA</code> علشان تخفي "غير موجود" فقط وتسيب باقي الأخطاء تبان.</p>
+<h2>إمتى تسيب VLOOKUP وتستخدم حاجة تانية</h2>
+<ul>
+<li>لو محتاج ترجّع قيمة من عمود <strong>على شمال</strong> عمود البحث: VLOOKUP مش هيعرف، استخدم XLOOKUP أو INDEX/MATCH.</li>
+<li>لو محتاج ترجّع أكثر من عمود مرة واحدة: XLOOKUP بيرجّع مدى كامل.</li>
+<li>لو بتطابق أكتر من مفتاح (اسم + تاريخ): استخدم عمود مساعد بيجمع المفتاحين أو دوال المصفوفات.</li>
+</ul>
+<h2>تمرين سريع</h2>
+<p>اعمل جدول من 10 صفوف فيه كود واسم وقسم، وابني في شيت جديد عمود كود، وجنبه عمود اسم بدالة VLOOKUP. بعدين غيّر كود لرقم مش موجود وشوف شكل #N/A، وبعدين لفه بـ IFNA. لو عملت التمرين ده مرة، مش هتنسى الدالة.</p>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="xlookup-vs-vlookup.html">XLOOKUP مقابل VLOOKUP: الفرق الحقيقي ومتى تستخدم كل واحدة</a></li><li><a href="if-functions.html">دالة IF و IFS: شروط مركبة من غير تعقيد</a></li><li><a href="countif-sumif.html">COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

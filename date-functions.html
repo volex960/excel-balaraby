@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل | إكسل بالعربي</title>
+<meta name="description" content="شرح TODAY وDATEDIF وEOMONTH وWORKDAY وNETWORKDAYS بالعربي، وكيف تفلتر شهر معين وتصلح مشكلة التواريخ النصية.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/date-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل | إكسل بالعربي">
+<meta property="og:description" content="شرح TODAY وDATEDIF وEOMONTH وWORKDAY وNETWORKDAYS بالعربي، وكيف تفلتر شهر معين وتصلح مشكلة التواريخ النصية.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/date-functions.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل", "description": "شرح TODAY وDATEDIF وEOMONTH وWORKDAY وNETWORKDAYS بالعربي، وكيف تفلتر شهر معين وتصلح مشكلة التواريخ النصية.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/date-functions.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>الدوال</span><span>2026-12-03</span><span>3 دقائق قراءة</span></p>
+<h1>دوال التاريخ في إكسل: حساب الأعمار والمواعيد وأيام العمل</h1>
+<p>التواريخ في إكسل أرقام في الحقيقة: كل يوم رقمه من 1 يناير 1900. علشان كده تقدر تجمع وتطرح منها. المشكلة إن الشكل اللي بتشوفه (2026-11-30) شكل عرض مش قيمة، والفرق بين تاريخ حقيقي وتاريخ نصي هو سبب 90% من مشاكل الفلترة والتقارير.</p>
+<h2>هل التاريخ اللي عندك حقيقي؟</h2>
+<p>جرب <code>=ISNUMBER(A2)</code>. لو رجّعت TRUE فهو تاريخ حقيقي، لو FALSE فهو نص. علامة تانية: التاريخ الحقيقي بيتصرف كرقم وبيتحاذى مع شمال الخلية افتراضيًا.</p>
+<p>تحويل نص لتاريخ:
+- <code>=DATEVALUE(A2)</code> لو الصيغة مفهومة للإكسل.
+- <strong>Data → Text to Columns</strong> واختار نوع Date وحدد صيغة اليوم والشهر صح.
+- لو التاريخ بصيغة <code>2026-11-30T10:15:00</code> من تصدير نظام: <code>=DATEVALUE(LEFT(A2,10))</code>.</p>
+<h2>TODAY و NOW</h2>
+<pre><code>=TODAY()        تاريخ النهاردة بدون وقت
+=NOW()          تاريخ ووقت
+</code></pre>
+<p>مهم: الدالتين متطايرتين (volatile)، بيتحدثوا مع أي تعديل في الملف. مناسب لشيت متابعة، مش مناسب لتوثيق "تاريخ الإدخال" — لو محتاج تاريخ ثابت اكتبه بـ <code>Ctrl+;</code> (تاريخ) أو <code>Ctrl+Shift+;</code> (وقت).</p>
+<h2>حساب العمر بدقة: DATEDIF</h2>
+<pre><code>=DATEDIF(A2, TODAY(), &quot;Y&quot;)     عدد السنوات الكاملة
+=DATEDIF(A2, TODAY(), &quot;M&quot;)     عدد الشهور
+=DATEDIF(A2, TODAY(), &quot;D&quot;)     عدد الأيام
+</code></pre>
+<p>مثال كامل لعمر بصيغة "33 سنة و4 شهور":</p>
+<pre><code>=DATEDIF(A2,TODAY(),&quot;Y&quot;) &amp; &quot; سنة و &quot; &amp; DATEDIF(A2,TODAY(),&quot;YM&quot;) &amp; &quot; شهر&quot;
+</code></pre>
+<p>ملاحظة: DATEDIF دالة قديمة مش بتظهر في قائمة الدوال التلقائية، لكنها شغالة في إكسل وجوجل شيتس.</p>
+<h2>عمر الخدمة بالأيام</h2>
+<pre><code>=TODAY()-B2        عدد الأيام (والنتيجة رقم، نسّقها كرقم عادي مش تاريخ)
+</code></pre>
+<h2>نهاية الشهر وأول الشهر</h2>
+<pre><code>=EOMONTH(A2, 0)      آخر يوم في الشهر الحالي
+=EOMONTH(A2, -1)+1   أول يوم في الشهر الحالي
+=EOMONTH(A2, 1)      آخر يوم في الشهر القادم
+</code></pre>
+<p>دي الطريقة الصح لتجميع تقارير شهرية: حول كل تاريخ لمفتاح شهر <code>=EOMONTH(A2,0)</code> وبعدين استخدم PivotTable أو SUMIFS على المفتاح.</p>
+<h2>يوم العمل: WORKDAY و NETWORKDAYS</h2>
+<pre><code>=WORKDAY(A2, 10)                  التاريخ بعد 10 أيام عمل
+=WORKDAY(A2, 5, العطلات)          مع استثناء قائمة العطلات
+=NETWORKDAYS(A2, B2)              عدد أيام العمل بين تاريخين
+=NETWORKDAYS.INTL(A2, B2, 7)      لو الجمعة والسبت هي الويك إند
+</code></pre>
+<p><code>NETWORKDAYS.INTL</code> مفيدة في مصر والخليج حيث الويك إند مش السبت والأحد. الرقم 7 معناها الويك إند يوم الجمعة فقط، و11 معناها الجمعة والسبت. حط قائمة الأعياد الرسمية في عمود واستخدمها كبارامتر ثالث.</p>
+<h2>استخراج أجزاء التاريخ</h2>
+<pre><code>=YEAR(A2)     =MONTH(A2)     =DAY(A2)
+=TEXT(A2, &quot;mmmm yyyy&quot;)        اسم الشهر والسنة كنص عربي
+=TEXT(A2, &quot;dd/mm/yyyy&quot;)       صيغة عرض محددة
+=WEEKDAY(A2, 2)               رقم اليوم في الأسبوع (الاتنين = 1)
+</code></pre>
+<h2>الفلترة على شهر معين</h2>
+<p>مش هتشتغل بالفلتر العادي على نص "نوفمبر". الحلول:
+1. عمود مساعد: <code>=TEXT(A2,"yyyy-mm")</code> وبعدين فلتر عليه.
+2. SUMIFS بحدود شهر:</p>
+<pre><code>=SUMIFS(المبالغ, التواريخ, &quot;&gt;=&quot;&amp;DATE(2026,11,1), التواريخ, &quot;&lt;&quot;&amp;DATE(2026,12,1))
+</code></pre>
+<p>الطريقة التانية أأمن لأنها مش بتعتمد على نص.</p>
+<h2>التواريخ في جوجل شيتس</h2>
+<p>نفس الدوال متاحة (TODAY, EOMONTH, WORKDAY, NETWORKDAYS, DATEDIF). اختلافات:
+- شيتس بتفهم التواريخ من النص أذكى من إكسل، لكن ده خطر: ممكن تفهم <code>03/04/2026</code> بشكل مختلف عن اللي تقصده. اضبط صيغة التاريخ من File → Settings → Locale.
+- <code>Ctrl+;</code> مش بيشتغل في شيتس؛ استخدم <code>Ctrl+Alt+Shift+;</code> أو اكتب التاريخ.
+- في شيتس التاريخ الافتراضي بيتحول لصيغة المنطقة، فانتبه لما تصدّر CSV.</p>
+<h2>مشاكل شائعة</h2>
+<p><strong>1. <code>#####</code> في الخلية</strong>: العمود ضيق، مش خطأ. وسّعه.</p>
+<p><strong>2. التاريخ بيتحول لرقم غريب (مثل 46300)</strong>: نسّقت الخلية كـ General. غيّر التنسيق لـ Date.</p>
+<p><strong>3. تواريخ 1900</strong>: خلية فاضية أو نص فارغ اتحسب كتاريخ. تأكد إن المعادلة بترجّع تاريخ فقط.</p>
+<p><strong>4. طرح تاريخين بيطلع تاريخ مش رقم</strong>: نسّق خلية النتيجة كـ Number.</p>
+<p><strong>5. الفرق بين منطقتين زمنيتين</strong>: إكسل مش بيتعامل مع المناطق الزمنية. لو بتحسب فرق ساعات بين مدينتين، خزّن الوقت كرقم (ساعة/24) واطرح، أو استخدم <code>NOW()</code> بحذر.</p>
+<h2>قواعد عملية</h2>
+<ul>
+<li>خزّن التاريخ كتاريخ حقيقي دايمًا، وخلّي الشكل العرض حسب الحاجة.</li>
+<li>استخدم <code>DATE(2026,11,1)</code> في المعادلات بدل <code>"2026-11-01"</code> علشان الملف يشتغل على أي جهاز بأي إعدادات إقليمية.</li>
+<li>خليك ثابت في اتجاه الفرز: تصاعدي دايمًا في أعمدة التواريخ.</li>
+</ul>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="index-match.html">INDEX و MATCH: البحث المرن اللي بيحل مكان VLOOKUP</a></li><li><a href="dynamic-arrays.html">الدوال الديناميكية: FILTER و SORT و UNIQUE بدل النسخ واللصق</a></li><li><a href="excel-errors.html">أخطاء إكسل: معنى #N/A و#VALUE! و#REF! وإزاي تصلحها</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>

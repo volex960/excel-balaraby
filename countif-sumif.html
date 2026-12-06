@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة | إكسل بالعربي</title>
+<meta name="description" content="شرح COUNTIF وCOUNTIFS وSUMIF وSUMIFS وAVERAGEIFS بالعربي مع أمثلة على الحضور والمصاريف والفواتير.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://volex960.github.io/excel-balaraby/countif-sumif.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="إكسل بالعربي">
+<meta property="og:title" content="COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة | إكسل بالعربي">
+<meta property="og:description" content="شرح COUNTIF وCOUNTIFS وSUMIF وSUMIFS وAVERAGEIFS بالعربي مع أمثلة على الحضور والمصاريف والفواتير.">
+<meta property="og:url" content="https://volex960.github.io/excel-balaraby/countif-sumif.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="إكسل بالعربي" href="feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة", "description": "شرح COUNTIF وCOUNTIFS وSUMIF وSUMIFS وAVERAGEIFS بالعربي مع أمثلة على الحضور والمصاريف والفواتير.", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "inLanguage": "ar", "author": {"@type": "Organization", "name": "فريق إكسل بالعربي"}, "publisher": {"@type": "Organization", "name": "إكسل بالعربي"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://volex960.github.io/excel-balaraby/countif-sumif.html"}}</script>
+<style>
+:root{--bg:#ffffff;--ink:#15251c;--muted:#5b6b62;--accent:#1d7a4c;--accent2:#0f5132;--soft:#f1f7f3;--line:#dbe7df;--max:760px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', system-ui, sans-serif;font-size:17px;line-height:1.9}
+a{color:var(--accent2)}
+a:hover{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+header.site{border-bottom:1px solid var(--line);background:var(--soft)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px 18px}
+.brand{font-weight:700;font-size:20px;color:var(--accent2);text-decoration:none;line-height:1.3}
+.tagline{color:var(--muted);font-size:13px;display:block;font-weight:400}
+nav.main{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+nav.main a{color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.main a:hover,nav.main a[aria-current]{border-color:var(--accent);color:var(--accent2)}
+main{padding:26px 0 40px}
+h1{font-size:30px;line-height:1.35;margin:.2em 0 .3em}
+h2{font-size:23px;line-height:1.4;margin:1.7em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+ul,ol{padding-inline-start:1.4em;margin:0 0 1em}
+li{margin:.3em 0}
+img{max-width:100%;height:auto}
+.hero{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:26px}
+.hero h1{font-size:26px;margin:0 0 8px}
+.hero p{margin:0;color:var(--muted)}
+.cards{list-style:none;padding:0;margin:0}
+.cards li{border-bottom:1px solid var(--line);padding:16px 0}
+.cards li:last-child{border-bottom:0}
+.cards .cat{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.cards h3{margin:4px 0 6px;font-size:20px}
+.cards h3 a{text-decoration:none;color:var(--ink)}
+.cards h3 a:hover{color:var(--accent)}
+.cards p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.meta{color:var(--muted);font-size:13px;margin:0 0 22px}
+.meta span+span:before{content:" • ";margin:0 6px}
+article table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 10px;text-align:start}
+article th{background:var(--soft)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-inline-start:4px solid var(--accent);background:var(--soft);color:var(--ink)}
+blockquote p:last-child{margin:0}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em;direction:ltr;display:inline-block}
+pre{background:var(--soft);padding:12px;border-radius:8px;overflow-x:auto;direction:ltr}
+pre code{background:none;padding:0;display:block}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:1.2em 0}
+.callout p:last-child{margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.related h2{font-size:18px;border:0;margin:0 0 10px}
+.related ul{margin:0}
+.sibling{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:26px 0 0;font-size:15px}
+.sibling p{margin:0}
+footer.site{border-top:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--muted)}
+footer.site .wrap{padding:20px 18px}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 10px}
+footer.site a{color:var(--ink);text-decoration:none}
+footer.site a:hover{color:var(--accent);text-decoration:underline}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-size:15px}
+@media (max-width:560px){
+  body{font-size:16px}
+  h1{font-size:25px}
+  .hero h1{font-size:22px}
+  nav.main{width:100%;margin:6px 0 0;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">إكسل بالعربي<span class="tagline">شروحات عملية للإكسل وجوجل شيتس بالعربية</span></a>
+<nav class="main"><a href="index.html">الرئيسية</a><a href="articles.html" aria-current="page">الشروحات</a><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a></nav>
+</div></header>
+<main><div class="wrap">
+<article>
+<p class="meta"><span>الدوال</span><span>2026-11-26</span><span>3 دقائق قراءة</span></p>
+<h1>COUNTIF و SUMIF: عدّ وجمع بشرط في دقيقة</h1>
+<p>لو بتعدّ صفوف بشرط أو بتجمع مبالغ لفئة معينة، الدوال دي هتوفر عليك فلترة ونسخ ولصق كل مرة. الفكرة واحدة في الأربعة: حدد المدى، حدد الشرط، حدد المدى اللي هيتجمع أو يتعد.</p>
+<h2>COUNTIF: عدّ بشرط واحد</h2>
+<pre><code>=COUNTIF(range, criteria)
+</code></pre>
+<p>أمثلة عملية:</p>
+<pre><code>=COUNTIF(C2:C100, &quot;غائب&quot;)          عدّ أيام الغياب
+=COUNTIF(C2:C100, &quot;&gt;3&quot;)            عدّ الخلايا الأكبر من 3
+=COUNTIF(D2:D100, &quot;القاهرة&quot;)       عدّ صفوف محافظة معينة
+=COUNTIF(A2:A100, &quot;*&quot;)             عدّ الخلايا اللي فيها أي نص
+</code></pre>
+<h3>عدّ الفراغات والنصوص</h3>
+<pre><code>=COUNTBLANK(C2:C100)      عدد الخلايا الفاضية
+=COUNTA(C2:C100)          عدد الخلايا اللي فيها أي قيمة
+=COUNT(C2:C100)           عدد الخلايا اللي فيها أرقام فقط
+</code></pre>
+<p>الفرق بينهم بيوقّع ناس كتير في التقارير: COUNTA بتعد النص كمان، COUNT بتحسب الأرقام فقط.</p>
+<h2>COUNTIFS: أكتر من شرط</h2>
+<pre><code>=COUNTIFS(C2:C100, &quot;غائب&quot;, D2:D100, &quot;المبيعات&quot;)
+</code></pre>
+<p>بتعد الصفوف اللي فيها غياب <strong>و</strong> قسم المبيعات. أي شرط إضافي بياخد زوج (مدى، شرط).</p>
+<p>مثال: عدد الفواتير المتأخرة لقسم معين في شهر معين:</p>
+<pre><code>=COUNTIFS(القسم, &quot;المخازن&quot;, الحالة, &quot;متأخرة&quot;, الشهر, &quot;نوفمبر&quot;)
+</code></pre>
+<h2>SUMIF و SUMIFS</h2>
+<pre><code>=SUMIF(D2:D100, &quot;المبيعات&quot;, E2:E100)
+</code></pre>
+<p>SUMIF ترتيبها مختلف عن COUNTIF: الأول المدى اللي بتفلتر عليه، بعدين الشرط، بعدين المدى اللي بيتجمع. دي أكتر نقطة بتلخبط الناس.</p>
+<p>SUMIFS (بأكتر من شرط) ترتيبها زي COUNTIFS: الأول مدى الجمع، بعدين أزواج (مدى، شرط):</p>
+<pre><code>=SUMIFS(E2:E100, D2:D100, &quot;المبيعات&quot;, F2:F100, &quot;&gt;2026-11-01&quot;)
+</code></pre>
+<h2>AVERAGEIF و AVERAGEIFS</h2>
+<p>نفس المنطق لحساب متوسط:</p>
+<pre><code>=AVERAGEIF(D2:D100, &quot;المخازن&quot;, E2:E100)
+=AVERAGEIFS(E2:E100, D2:D100, &quot;المخازن&quot;, G2:G100, &quot;&gt;0&quot;)
+</code></pre>
+<h2>الشروط الذكية اللي بتفرق</h2>
+<h3>1. رموز المقارنة بين علامات تنصيص</h3>
+<pre><code>=SUMIFS(E2:E100, E2:E100, &quot;&gt;=1000&quot;)
+=COUNTIF(C2:C100, &quot;&lt;&gt;&quot; &amp; &quot;&quot;)     عدّ غير الفاضي
+</code></pre>
+<h3>2. مرجع خلية بدل قيمة ثابتة</h3>
+<pre><code>=SUMIF(D2:D100, A1, E2:E100)
+</code></pre>
+<p>لو A1 فيها "المبيعات"، الصيغة بتتحدث لوحدها لما تغيّر A1. ده أفضل بكتير من كتابة النص جوه الصيغة 20 مرة.</p>
+<h3>3. نصوص جزئية</h3>
+<pre><code>=COUNTIF(B2:B100, &quot;*أحمد*&quot;)     أي اسم فيه &quot;أحمد&quot;
+=COUNTIF(B2:B100, &quot;محمد*&quot;)      يبدأ بـ محمد
+</code></pre>
+<h3>4. تواريخ</h3>
+<pre><code>=SUMIFS(E2:E100, F2:F100, &quot;&gt;=&quot;&amp;DATE(2026,11,1), F2:F100, &quot;&lt;&quot;&amp;DATE(2026,12,1))
+</code></pre>
+<p>استخدام <code>DATE</code> أأمن من كتابة التاريخ كنص، لأن صيغة التاريخ تختلف من جهاز لجهاز.</p>
+<h2>تقرير صغير في 3 خطوات</h2>
+<p>عندك جدول مصاريف: التاريخ، البند، المبلغ.
+1. اكتب قائمة البنود الفريدة في عمود (مثلًا: إيجار، كهرباء، مواصلات، أكل).
+2. جنبها:</p>
+<pre><code>=SUMIFS($C$2:$C$500, $B$2:$B$500, A2)
+</code></pre>
+<ol start="3">
+<li>تحت الجدول: <code>=SUM(D2:D10)</code> للتأكد إن الإجمالي يساوي مجموع كل المصاريف. لو مش متساوي، فيه بند مكتوب بشكل مختلف (مسافة زيادة مثلًا).</li>
+</ol>
+<h2>أخطاء شائعة</h2>
+<ul>
+<li><strong>مسافات مخفية</strong>: "المبيعات" و"المبيعات " شرطين مختلفين. نضّف بـ TRIM أو استخدم <code>"*المبيعات*"</code> لو مقبول.</li>
+<li><strong>أرقام مخزنة كنص</strong>: لو المبالغ جاية من تصدير نظام، ممكن تكون نص. اختبار سريع: <code>=SUM(C2:C100)</code> لو النتيجة صفر والمبالغ ظاهرة، فهي نص. الحل: تحويلها بأمر "Text to Columns" أو <code>--</code>.</li>
+<li><strong>مدى الجمع أصغر من مدى الشرط</strong>: الإكسل يقبلها ويطلع نتيجة غلط. تأكد إن المدى الأربعة بنفس عدد الصفوف.</li>
+<li><strong>كتابة الشرط في SUMIF بالترتيب الغلط</strong>: راجع ترتيب المعاملات، دي الغلطة الأولى في الدالة.</li>
+</ul>
+<h2>إمتى تسيب الدوال دي وتستخدم PivotTable</h2>
+<p>لو محتاج تجميع على 3 فئات في نفس الوقت (قسم × شهر × نوع)، الجدول المحوري أسرع وأقل عرضة للخطأ من 12 صيغة SUMIFS. استخدم الدوال لما تحتاج رقم محدد يتحدث في مكان ثابت، واستخدم PivotTable للاستكشاف والتقارير المتغيرة.</p>
+<div class="related"><h2>مقالات ذات صلة</h2><ul><li><a href="pivot-tables.html">الجداول المحورية PivotTable: من بيانات فوضوية لتقرير في 5 دقايق</a></li><li><a href="conditional-formatting.html">التنسيق الشرطي: خلي الشيت يصرخ فيك لما يحصل مشكلة</a></li><li><a href="data-validation-dropdown.html">القوائم المنسدلة والتحقق من البيانات: امنع الغلط قبل ما يحصل</a></li></ul></div>
+</article>
+</div></main>
+<footer class="site"><div class="wrap">
+<nav><a href="about.html">عن الموقع</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a></nav>
+<div class="sibling"><p><strong>مقالات ذات صلة:</strong> <a href="https://volex960.github.io/daam-fanni/" rel="noopener">دعم فني بالعربي</a> — لو بتشتغل على الكمبيوتر ومحتاج تحل مشكلة تقنية</p></div>
+<p>&copy; 2026 إكسل بالعربي. جميع الحقوق محفوظة.</p>
+</div></footer>
+</body>
+</html>
